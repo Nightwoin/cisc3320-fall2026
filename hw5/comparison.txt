@@ -1,0 +1,168 @@
+
+--- first-fit ---
+
+alloc> alloc A 200
+A: 200 bytes at [0,200)
+free list: [200,1000)
+
+alloc> alloc B 300
+B: 300 bytes at [200,500)
+free list: [500,1000)
+
+alloc> alloc C 150
+C: 150 bytes at [500,650)
+free list: [650,1000)
+
+alloc> alloc D 100
+D: 100 bytes at [650,750)
+free list: [750,1000)
+
+alloc> free B
+B freed ([200,500))
+free list: [200,500) [750,1000)
+
+alloc> free D
+D freed ([650,750))
+free list: [200,500) [650,1000)
+
+alloc> alloc E 280
+E: 280 bytes at [200,480)
+free list: [480,500) [650,1000)
+
+alloc> alloc F 100
+F: 100 bytes at [650,750)
+free list: [480,500) [750,1000)
+
+alloc> alloc G 260
+Error: out of memory: no contiguous hole fits
+free list: [480,500) [750,1000)
+
+alloc> stats
+pool 1000   used 730   free 270   holes 2
+largest hole 250   fragmentation 7.4%
+free list: [480,500) [750,1000)
+
+alloc> map
+[0,200) 200 bytes: A
+[200,480) 280 bytes: E
+[480,500) 20 bytes: FREE
+[500,650) 150 bytes: C
+[650,750) 100 bytes: F
+[750,1000) 250 bytes: FREE
+free list: [480,500) [750,1000)
+
+Final statistics:
+pool 1000   used 730   free 270   holes 2
+largest hole 250   fragmentation 7.4%
+
+--- best-fit ---
+
+alloc> alloc A 200
+A: 200 bytes at [0,200)
+free list: [200,1000)
+
+alloc> alloc B 300
+B: 300 bytes at [200,500)
+free list: [500,1000)
+
+alloc> alloc C 150
+C: 150 bytes at [500,650)
+free list: [650,1000)
+
+alloc> alloc D 100
+D: 100 bytes at [650,750)
+free list: [750,1000)
+
+alloc> free B
+B freed ([200,500))
+free list: [200,500) [750,1000)
+
+alloc> free D
+D freed ([650,750))
+free list: [200,500) [650,1000)
+
+alloc> alloc E 280
+E: 280 bytes at [200,480)
+free list: [480,500) [650,1000)
+
+alloc> alloc F 100
+F: 100 bytes at [650,750)
+free list: [480,500) [750,1000)
+
+alloc> alloc G 260
+Error: out of memory: no contiguous hole fits
+free list: [480,500) [750,1000)
+
+alloc> stats
+pool 1000   used 730   free 270   holes 2
+largest hole 250   fragmentation 7.4%
+free list: [480,500) [750,1000)
+
+alloc> map
+[0,200) 200 bytes: A
+[200,480) 280 bytes: E
+[480,500) 20 bytes: FREE
+[500,650) 150 bytes: C
+[650,750) 100 bytes: F
+[750,1000) 250 bytes: FREE
+free list: [480,500) [750,1000)
+
+Final statistics:
+pool 1000   used 730   free 270   holes 2
+largest hole 250   fragmentation 7.4%
+
+--- worst-fit ---
+
+alloc> alloc A 200
+A: 200 bytes at [0,200)
+free list: [200,1000)
+
+alloc> alloc B 300
+B: 300 bytes at [200,500)
+free list: [500,1000)
+
+alloc> alloc C 150
+C: 150 bytes at [500,650)
+free list: [650,1000)
+
+alloc> alloc D 100
+D: 100 bytes at [650,750)
+free list: [750,1000)
+
+alloc> free B
+B freed ([200,500))
+free list: [200,500) [750,1000)
+
+alloc> free D
+D freed ([650,750))
+free list: [200,500) [650,1000)
+
+alloc> alloc E 280
+E: 280 bytes at [650,930)
+free list: [200,500) [930,1000)
+
+alloc> alloc F 100
+F: 100 bytes at [200,300)
+free list: [300,500) [930,1000)
+
+alloc> alloc G 260
+Error: out of memory: no contiguous hole fits
+free list: [300,500) [930,1000)
+
+alloc> stats
+pool 1000   used 730   free 270   holes 2
+largest hole 200   fragmentation 25.9%
+free list: [300,500) [930,1000)
+
+alloc> map
+[0,200) 200 bytes: A
+[200,300) 100 bytes: F
+[300,500) 200 bytes: FREE
+[500,650) 150 bytes: C
+[650,930) 280 bytes: E
+[930,1000) 70 bytes: FREE
+free list: [300,500) [930,1000)
+
+Final statistics:
+pool 1000   used 730   free 270   holes 2
+largest hole 200   fragmentation 25.9%

@@ -1,0 +1,19 @@
+Report
+
+I ran the same nine-step workload from Lecture 10 with all three memory
+allocation policies.
+
+Policy     E address  F address  Used  Free  Largest hole  Fragmentation
+First-fit     200        650      730   270      250           7.4%
+Best-fit      200        650      730   270      250           7.4%
+Worst-fit     650        200      730   270      200          25.9%
+
+First-fit and best-fit had the same results. Worst-fit chose a different
+hole for E and F, leaving a smaller largest hole. All three failed to
+allocate G (260 bytes) because none had a single free hole large enough,
+even though each had 270 bytes free.
+
+External fragmentation = 1 - (largest hole / total free memory).
+Splitting preserves the remaining free space after an allocation.
+Coalescing merges neighboring free holes to reduce fragmentation.
+Internal waste is zero because requests are not rounded or padded.
